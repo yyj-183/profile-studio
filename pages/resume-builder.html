@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profile Studio 简历生成器">
+    <title>制作个人简历 | Profile Studio</title>
+    <link rel="stylesheet" href="../css/resume-builder.css">
+    <script src="../js/resume-builder.js" defer></script>
+</head>
+<body>
+
+<header class="builder-header">
+    <a class="brand" href="../index.html">
+        <span class="brand-mark">P.</span>
+        <span>Profile Studio</span>
+    </a>
+    <div class="header-center">RESUME STUDIO / 简历制作室</div>
+    <a class="back-link" href="../index.html">返回首页 ↗</a>
+</header>
+
+<main class="builder-layout">
+
+    <section class="editor-panel">
+        <div class="panel-heading">
+            <div class="eyebrow">BUILD YOUR STORY</div>
+            <h1>制作你的简历</h1>
+            <p>从真实经历出发，一步一步整理属于你的个人故事。</p>
+        </div>
+
+        <div class="editor-toolbar">
+            <span>PERSONAL INFORMATION</span>
+            <span class="save-status" id="saveStatus">尚未保存</span>
+        </div>
+
+        <form id="resumeForm">
+
+            <section class="form-section">
+                <h2><span>01</span> 基本信息</h2>
+
+                <div class="form-grid">
+                    <label>
+                        姓名
+                        <input type="text" data-field="name" placeholder="请输入姓名">
+                    </label>
+
+                    <label>
+                        求职意向 / 个人定位
+                        <input type="text" data-field="role" placeholder="例如：产品助理、设计师、学生">
+                    </label>
+
+                    <label>
+                        电子邮箱
+                        <input type="email" data-field="email" placeholder="example@email.com">
+                    </label>
+
+                    <label>
+                        联系电话
+                        <input type="tel" data-field="phone" placeholder="请输入联系电话">
+                    </label>
+
+                    <label class="full-width">
+                        所在城市
+                        <input type="text" data-field="location" placeholder="例如：上海">
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2><span>02</span> 个人简介</h2>
+                <label>
+                    用几句话介绍自己
+                    <textarea data-field="summary" rows="4"
+                        placeholder="介绍自己的学习背景、兴趣方向、个人特点或职业目标。"></textarea>
+                </label>
+            </section>
+
+            <section class="form-section">
+                <h2><span>03</span> 教育经历</h2>
+                <label>
+                    学校、专业、学历、时间等
+                    <textarea data-field="education" rows="5"
+                        placeholder="例如：&#10;XX大学 · 计算机科学与技术&#10;本科 · 2024—2028&#10;相关课程或学习成果……"></textarea>
+                </label>
+            </section>
+
+            <section class="form-section">
+                <h2><span>04</span> 实践与工作经历</h2>
+                <label>
+                    实习、社团、志愿活动、兼职等
+                    <textarea data-field="experience" rows="6"
+                        placeholder="写下你参与过的事情、承担的任务和实际成果。&#10;没有正式工作经历也没关系，可以填写课程项目、社团活动或个人实践。"></textarea>
+                </label>
+            </section>
+
+            <section class="form-section">
+                <h2><span>05</span> 项目经历</h2>
+                <label>
+                    课程项目、个人项目、作品等
+                    <textarea data-field="projects" rows="5"
+                        placeholder="项目名称、项目目标、你负责的工作、取得的结果。"></textarea>
+                </label>
+            </section>
+
+            <section class="form-section">
+                <h2><span>06</span> 技能与优势</h2>
+                <label>
+                    技能关键词
+                    <textarea data-field="skills" rows="3"
+                        placeholder="例如：Office、Python、沟通协作、文案写作、数据分析。建议用逗号分隔。"></textarea>
+                </label>
+            </section>
+
+            <section class="form-section">
+                <h2><span>07</span> 其他信息</h2>
+                <label>
+                    证书、语言、兴趣爱好、获奖经历等
+                    <textarea data-field="extra" rows="4"
+                        placeholder="填写你希望展示的其他信息。"></textarea>
+                </label>
+            </section>
+
+            <div class="editor-actions">
+                <button type="button" class="action-button secondary" id="resetButton">
+                    清空表单
+                </button>
+                <button type="button" class="action-button primary" id="saveButton">
+                    保存资料
+                </button>
+            </div>
+
+            <p class="privacy-note">
+                资料目前只保存在当前浏览器中，不会自动上传到服务器。
+                请勿在公共设备上保存敏感个人信息。
+            </p>
+        </form>
+    </section>
+
+    <section class="preview-panel">
+        <div class="preview-toolbar">
+            <div>
+                <div class="eyebrow">LIVE PREVIEW</div>
+                <h2>简历实时预览</h2>
+            </div>
+
+            <div class="preview-actions">
+                <select id="templateSelect" aria-label="选择简历模板">
+                    <option value="clean">简洁清晰型</option>
+                    <option value="formal">正式专业型</option>
+                    <option value="creative">创意个性型</option>
+                </select>
+                <button type="button" id="printButton" class="print-button">
+                    导出 PDF ↗
+                </button>
+            </div>
+        </div>
+
+        <div class="preview-hint">
+            左侧填写内容，右侧会自动更新。导出前请仔细检查信息。
+        </div>
+
+        <article class="resume-document template-clean" id="resumePreview">
+            <div class="resume-topline"></div>
+
+            <div class="resume-header">
+                <div>
+                    <div class="resume-label">PERSONAL RESUME</div>
+                    <h1 id="previewName">你的姓名</h1>
+                    <p id="previewRole">个人定位 / 求职意向</p>
+                </div>
+            </div>
+
+            <div class="contact-line" id="previewContact">
+                <span>邮箱或电话将在这里显示</span>
+            </div>
+
+            <section class="preview-section" id="summarySection">
+                <h2>个人简介</h2>
+                <p id="previewSummary">在这里展示你的个人介绍。可以从学习背景、个人特点和发展目标开始。</p>
+            </section>
+
+            <section class="preview-section" id="educationSection">
+                <h2>教育经历</h2>
+                <div class="preview-content" id="previewEducation">填写教育经历后，将显示在这里。</div>
+            </section>
+
+            <section class="preview-section" id="experienceSection">
+                <h2>实践与工作经历</h2>
+                <div class="preview-content" id="previewExperience">填写实践经历后，将显示在这里。</div>
+            </section>
+
+            <section class="preview-section" id="projectsSection">
+                <h2>项目经历</h2>
+                <div class="preview-content" id="previewProjects">填写项目经历后，将显示在这里。</div>
+            </section>
+
+            <section class="preview-section" id="skillsSection">
+                <h2>技能与优势</h2>
+                <div class="preview-skills" id="previewSkills">
+                    <span>你的技能</span>
+                </div>
+            </section>
+
+            <section class="preview-section" id="extraSection">
+                <h2>其他信息</h2>
+                <div class="preview-content" id="previewExtra">其他信息将在这里显示。</div>
+            </section>
+
+            <div class="resume-footer">PROFILE STUDIO · YOUR STORY MATTERS</div>
+        </article>
+
+        <p class="preview-footer-note">
+            当前为基础预览版。正式投递前，请检查排版、联系方式和所有经历的真实性。
+        </p>
+    </section>
+
+</main>
+
+<footer class="builder-footer">
+    PROFILE STUDIO · MAKE YOUR STORY VISIBLE.
+</footer>
+
+</body>
+</html>

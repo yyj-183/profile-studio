@@ -1,0 +1,499 @@
+:root {
+    --ink: #293E55;
+    --muted: #788DA2;
+    --blue: #8FB5D8;
+    --blue-dark: #638DB8;
+    --blue-light: #EAF4FC;
+    --background: #F5F9FD;
+    --line: #E2EBF3;
+    --paper: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--background);
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.builder-header {
+    height: 72px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: white;
+    background: var(--blue-dark);
+    font-family: Georgia,serif;
+    font-size: 19px;
+}
+
+.header-center {
+    color: #8A9BAE;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.builder-layout {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 42px 4%;
+    display: grid;
+    grid-template-columns: minmax(320px, .9fr) minmax(400px, 1.1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.editor-panel,
+.preview-panel {
+    min-width: 0;
+}
+
+.panel-heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.panel-heading h1,
+.preview-toolbar h2 {
+    margin: 8px 0;
+    font-size: 27px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.editor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 17px;
+    background: #EAF3FA;
+    color: #6988A7;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+.save-status {
+    color: #7C9A89;
+    letter-spacing: 0;
+}
+
+.form-section {
+    margin-top: 15px;
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+}
+
+.form-section h2 {
+    margin: 0 0 18px;
+    font-size: 15px;
+}
+
+.form-section h2 span {
+    margin-right: 10px;
+    color: var(--blue-dark);
+    font-family: Georgia,serif;
+    font-size: 13px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-section label {
+    display: block;
+    color: #61758A;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-section label.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    margin-top: 7px;
+    padding: 11px 12px;
+    border: 1px solid #E3EAF0;
+    border-radius: 6px;
+    outline: none;
+    color: var(--ink);
+    background: #FBFDFF;
+    font-size: 12px;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    border-color: #8FB5D8;
+    box-shadow: 0 0 0 3px rgba(143,181,216,.15);
+}
+
+.form-section input::placeholder,
+.form-section textarea::placeholder {
+    color: #B1BDC9;
+}
+
+.editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.action-button,
+.print-button {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.action-button.primary,
+.print-button {
+    color: white;
+    background: var(--blue-dark);
+}
+
+.action-button.primary:hover,
+.print-button:hover {
+    background: #527DA9;
+}
+
+.action-button.secondary {
+    border: 1px solid var(--line);
+    color: #71869B;
+    background: white;
+}
+
+.privacy-note {
+    color: #98A6B4;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.preview-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.preview-toolbar h2 {
+    font-size: 21px;
+}
+
+.preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-actions select {
+    max-width: 135px;
+    height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    background: white;
+    font-size: 11px;
+}
+
+.preview-hint {
+    margin-bottom: 14px;
+    color: #8A9BAD;
+    font-size: 10px;
+}
+
+.resume-document {
+    width: 100%;
+    min-height: 850px;
+    padding: 48px 48px 35px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(59,91,122,.09);
+    overflow-wrap: anywhere;
+}
+
+.resume-topline {
+    width: 45px;
+    height: 5px;
+    margin-bottom: 27px;
+    background: var(--blue-dark);
+}
+
+.resume-label {
+    color: #91A3B5;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.resume-header h1 {
+    margin: 8px 0 0;
+    font-family: Georgia, "Microsoft YaHei", serif;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.resume-header p {
+    margin: 5px 0 0;
+    color: #7890A7;
+    font-size: 12px;
+}
+
+.contact-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 19px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: #78899B;
+    font-size: 9px;
+}
+
+.preview-section {
+    margin-top: 25px;
+}
+
+.preview-section h2 {
+    margin: 0 0 10px;
+    color: #567A9C;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.preview-section p,
+.preview-content {
+    margin: 0;
+    color: #586B7F;
+    font-size: 10px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+.preview-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.preview-skills span {
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: #587A9A;
+    background: #EDF4FA;
+    font-size: 9px;
+}
+
+.resume-footer {
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    color: #A1AFBD;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+}
+
+.preview-footer-note {
+    color: #95A3B1;
+    font-size: 10px;
+}
+
+/* 正式专业型 */
+.resume-document.template-formal {
+    border-top: 7px solid #536C84;
+}
+
+.template-formal .resume-topline {
+    background: #536C84;
+}
+
+.template-formal .preview-section h2 {
+    color: #354F68;
+    border-bottom: 1px solid #DCE3EA;
+    padding-bottom: 7px;
+}
+
+.template-formal .preview-skills span {
+    border-radius: 3px;
+    color: #425B73;
+    background: #EEF1F4;
+}
+
+/* 创意个性型 */
+.resume-document.template-creative {
+    border-left: 8px solid #9ABBDD;
+}
+
+.template-creative .resume-topline {
+    background: #9ABBDD;
+}
+
+.template-creative .resume-header h1 {
+    color: #52799F;
+}
+
+.template-creative .preview-section h2 {
+    color: #789DBF;
+}
+
+.template-creative .preview-skills span {
+    border-radius: 5px;
+    color: #54789B;
+    background: #E9F2FA;
+}
+
+.builder-footer {
+    padding: 25px;
+    text-align: center;
+    color: #91A2B2;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* 打印时只打印简历 */
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .builder-header,
+    .editor-panel,
+    .preview-toolbar,
+    .preview-hint,
+    .preview-footer-note,
+    .builder-footer {
+        display: none !important;
+    }
+
+    .builder-layout {
+        display: block;
+        padding: 0;
+        margin: 0;
+    }
+
+    .resume-document {
+        width: 100%;
+        min-height: 0;
+        padding: 10mm;
+        box-shadow: none;
+    }
+
+    .preview-section {
+        break-inside: avoid;
+    }
+}
+
+@media (max-width: 950px) {
+    .builder-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-panel {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .builder-header {
+        padding: 0 4%;
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .builder-layout {
+        padding: 25px 4%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section label.full-width {
+        grid-column: auto;
+    }
+
+    .form-section {
+        padding: 18px;
+    }
+
+    .resume-document {
+        padding: 28px 23px;
+    }
+
+    .preview-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .preview-actions {
+        flex-wrap: wrap;
+    }
+}
